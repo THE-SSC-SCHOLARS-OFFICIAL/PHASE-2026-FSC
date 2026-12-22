@@ -5,7 +5,7 @@
     gemini:{n:"Gemini",base:"https://gemini.google.com/app"},
     perplexity:{n:"Perplexity",base:"https://www.perplexity.ai/search",send:"q"}};
   var L=["A","B","C","D","E"], dlg, cur, blob, imgs;
-  function srcText(o,lang){ if(!o) return ""; var a=[]; if(lang!=="hi"||!o.hi) a.push(o.en||""); if(lang!=="en"&&o.hi) a.push(o.hi); return a.join("<br>"); }
+  function srcText(o,lang){ if(!o) return ""; var a=[]; if(lang!=="hi"||!o.hi) a.push(o.en||""); if(lang!=="en"&&o.hi) a.push(o.hi); return a.join("<br>")||o.hi||""; }
   function plain(h){ var d=new DOMParser().parseFromString(String(h||"").replace(/<(br|\/p|\/div|\/tr|\/li)[^>]*>/gi,"$&\n").replace(/<img[^>]*>|<svg[\s\S]*?<\/svg>/gi," [image] "),"text/html"); return d.body.textContent.replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim(); }
   function collect(q,lang){
     var h=srcText(q.question,lang), out=[]; if(q.question_image) out.push(q.question_image);
